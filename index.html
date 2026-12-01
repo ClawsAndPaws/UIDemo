@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171915">
+  <meta name="description" content="Claws & Paws — a little world for curious cats and dogs.">
+  <title>Claws & Paws</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap');
+    :root{color-scheme:dark;--bg:#171915;--panel:#20231e;--panel2:#282c25;--line:#393e35;--muted:#a2a99a;--text:#f4f4eb;--green:#b7d99b;--green2:#8ebc70;--gold:#e5c58b}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif}body{min-height:100svh}button,input,select{font:inherit}button{color:inherit}
+    .app{min-height:100svh;padding:22px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,#2b3025 0,transparent 58%),var(--bg)}
+    .game-shell{width:min(1500px,100%);height:min(900px,calc(100svh - 44px));min-height:570px;display:grid;grid-template-columns:205px minmax(0,1fr) 310px;grid-template-rows:92px minmax(0,1fr);gap:12px}
+    .topbar{grid-column:1/-1;display:grid;grid-template-columns:205px minmax(0,1fr) 310px;gap:12px}
+    .brand,.location,.chat-head,.sidebar,.world,.chat-panel{background:var(--panel);border:1px solid var(--line);border-radius:16px}
+    .brand{display:flex;align-items:center;gap:12px;padding:16px}.brand-mark{width:43px;height:43px;border-radius:13px;background:#35422e;display:grid;place-items:center;color:var(--green);font-size:23px}.brand-name{font-family:Nunito,sans-serif;font-size:18px;font-weight:900;letter-spacing:-.6px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:3px}
+    .location{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;gap:20px}.loc-label{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin-bottom:7px}.loc-name{font-family:Nunito,sans-serif;font-size:18px;font-weight:800}.weather{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.weather-icon{font-size:23px}
+    .chat-head{display:flex;align-items:center;gap:10px;padding:15px 17px}.online-dot{width:9px;height:9px;border-radius:50%;background:var(--green2);box-shadow:0 0 0 4px #8ebc7020}.chat-head strong{font-family:Nunito,sans-serif;font-size:16px}.chat-head small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+    .sidebar{padding:18px 12px;display:flex;flex-direction:column;gap:7px}.side-label{font-size:10px;text-transform:uppercase;letter-spacing:1.8px;color:#899184;padding:5px 12px 9px}.nav-btn{border:0;background:transparent;text-align:left;padding:12px;display:flex;align-items:center;gap:12px;border-radius:10px;color:#c1c6b9;font-size:13px;cursor:pointer;transition:background .2s,color .2s}.nav-btn .ico{width:21px;text-align:center;font-size:16px}.nav-btn:hover{background:#ffffff0a;color:white}.nav-btn.active{background:#b7d99b18;color:var(--green);font-weight:700}.sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding:15px 10px 4px;color:var(--muted);font-size:11px;line-height:1.6}
+    .world{position:relative;overflow:hidden;display:flex;flex-direction:column;min-width:0;background:linear-gradient(180deg,#252b22,#1c211b)}.world-top{padding:20px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--muted)}.world-title{font-family:Nunito,sans-serif;font-size:21px;font-weight:900;margin-top:4px}.day-pill{font-size:11px;color:var(--green);border:1px solid #b7d99b50;background:#b7d99b10;border-radius:30px;padding:7px 11px}
+    .world-stage{position:relative;flex:1;display:grid;place-items:center;overflow:hidden;min-height:0;background:radial-gradient(ellipse at 50% 58%,#394631 0,#293326 34%,#20271f 72%)}.world-stage:before,.world-stage:after{content:"";position:absolute;border:1px solid #ffffff08;border-radius:50%;width:520px;height:520px}.world-stage:after{width:760px;height:760px}.stage-glow{position:absolute;width:270px;height:270px;border-radius:50%;background:#b7d99b0b;filter:blur(35px)}
+    .coming{position:relative;z-index:1;text-align:center;padding:30px}.coming-badge{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid #b7d99b45;background:#b7d99b12;border-radius:30px;color:var(--green);font-size:10px;letter-spacing:1.8px;text-transform:uppercase}.coming h1{font-family:Nunito,sans-serif;font-size:clamp(35px,5vw,58px);letter-spacing:-2px;line-height:1.05;margin:20px 0 10px}.coming p{color:#b4bcaa;font-size:14px;line-height:1.7;max-width:330px;margin:0 auto}
+    .paws{display:flex;justify-content:center;align-items:center;gap:42px;margin:30px auto 0}.paw{width:82px;height:82px;position:relative;opacity:.9;animation:float 4s ease-in-out infinite}.paw.dog{animation-delay:-2s;transform:rotate(12deg)}.paw svg{width:100%;height:100%;overflow:visible}.paw.cat{color:#e5c58b}.paw.dog{color:#b7d99b}@keyframes float{0%,100%{translate:0 0;rotate:-5deg}50%{translate:0 -9px;rotate:4deg}}
+    .world-bottom{padding:13px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.world-bottom span:last-child{color:#8e9788}
+    .chat-panel{display:flex;flex-direction:column;min-width:0;overflow:hidden}.chat-title{padding:17px;border-bottom:1px solid var(--line);font-family:Nunito,sans-serif;font-weight:800}.chat-title small{display:block;font:11px 'DM Sans',sans-serif;color:var(--muted);margin-top:4px}.messages{flex:1;padding:16px;display:flex;flex-direction:column;gap:13px;overflow:auto}.empty-chat{text-align:center;color:#858d7f;font-size:12px;line-height:1.6;margin:auto;max-width:190px}.message{max-width:88%;padding:10px 12px;border-radius:12px;background:var(--panel2);font-size:12px;line-height:1.5;overflow-wrap:anywhere}.message.mine{align-self:flex-end;background:#b7d99b1c;color:#e4efd9}.message time{display:block;color:#929b8c;font-size:9px;margin-top:5px}.chat-compose{padding:13px;border-top:1px solid var(--line);display:flex;gap:7px}.chat-compose input{min-width:0;flex:1;background:#171a16;border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--text);outline:none;font-size:12px}.chat-compose input:focus{border-color:var(--green2)}.send{border:0;background:var(--green);color:#1b2416;border-radius:9px;padding:0 14px;font-weight:800;cursor:pointer}.send:hover{background:#c9e6b2}
+    .orientation{display:none;position:fixed;inset:0;z-index:20;background:#171915;color:var(--text);align-items:center;justify-content:center;text-align:center;padding:30px}.orientation-inner{max-width:300px}.rotate-icon{font-size:52px;display:block;margin-bottom:20px;animation:tilt 2s ease-in-out infinite}.orientation h2{font:900 27px Nunito,sans-serif;margin:0 0 10px}.orientation p{font-size:14px;line-height:1.6;color:var(--muted);margin:0}@keyframes tilt{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
+    @media(max-width:850px){.app{padding:12px}.game-shell{height:calc(100svh - 24px);grid-template-columns:165px minmax(0,1fr);grid-template-rows:76px minmax(0,1fr)}.topbar{grid-template-columns:165px minmax(0,1fr);grid-column:1/-1}.chat-head{display:none}.chat-panel{display:none}.brand{padding:11px}.brand-mark{width:37px;height:37px}.brand-name{font-size:16px}.location{padding:12px 15px}.loc-name{font-size:15px}.weather{font-size:11px}.sidebar{padding:13px 8px}.nav-btn{padding:11px 9px;font-size:12px}.world-top{padding:15px}.world-title{font-size:18px}}
+    @media(max-width:600px) and (orientation:portrait){.orientation{display:flex}.app{visibility:hidden}}
+    @media(max-width:600px) and (orientation:landscape){.app{padding:8px}.game-shell{height:calc(100svh - 16px);min-height:0;grid-template-columns:125px minmax(0,1fr);grid-template-rows:58px minmax(0,1fr);gap:7px}.topbar{grid-template-columns:125px minmax(0,1fr);gap:7px}.brand{gap:7px;padding:7px}.brand-mark{width:32px;height:32px;font-size:18px;border-radius:9px}.brand-name{font-size:13px}.brand-sub{font-size:8px}.location{padding:7px 11px}.loc-label{font-size:8px;margin-bottom:3px}.loc-name{font-size:12px}.weather{font-size:9px;gap:5px}.weather-icon{font-size:17px}.sidebar{padding:7px 5px;gap:2px;border-radius:11px}.side-label{font-size:8px;padding:3px 8px 5px}.nav-btn{padding:7px 6px;gap:7px;font-size:10px}.nav-btn .ico{font-size:13px;width:15px}.sidebar-foot{font-size:9px;padding:8px 5px}.world,.chat-panel{border-radius:11px}.world-top{padding:9px 13px}.eyebrow{font-size:8px}.world-title{font-size:15px;margin-top:1px}.day-pill{font-size:8px;padding:5px 8px}.coming{padding:12px}.coming-badge{font-size:8px;padding:5px 9px}.coming h1{font-size:30px;margin:10px 0 5px}.coming p{font-size:10px;max-width:260px}.paws{gap:24px;margin-top:13px}.paw{width:48px;height:48px}.world-bottom{padding:7px 12px;font-size:8px}}
+    @media(min-width:851px) and (max-height:680px){.game-shell{height:calc(100svh - 28px);min-height:0}.topbar{grid-template-columns:205px minmax(0,1fr) 260px}.game-shell{grid-template-columns:205px minmax(0,1fr) 260px}.coming h1{font-size:42px}.paws{margin-top:18px}.paw{width:65px;height:65px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="game-shell">
+      <header class="topbar">
+        <div class="brand"><div class="brand-mark">🐾</div><div><div class="brand-name">Claws & Paws</div><div class="brand-sub">A little world awaits</div></div></div>
+        <div class="location"><div><div class="loc-label">Your location</div><div class="loc-name">The Meadow</div></div><div class="weather"><span class="weather-icon">☀️</span><span>Sunny · 21°C</span></div></div>
+        <div class="chat-head"><span class="online-dot"></span><div><strong>Community chat</strong><small>Hang out with everyone</small></div></div>
+      </header>
+      <aside class="sidebar">
+        <div class="side-label">Your world</div>
+        <button class="nav-btn active" data-view="My Cat"><span class="ico">🐈</span>My Cat</button>
+        <button class="nav-btn" data-view="Inventory"><span class="ico">🎒</span>Inventory</button>
+        <button class="nav-btn" data-view="Skill Tree"><span class="ico">🌱</span>Skill Tree</button>
+        <button class="nav-btn" data-view="Achievements"><span class="ico">🏅</span>Achievements</button>
+        <button class="nav-btn" data-view="Cat List"><span class="ico">🐾</span>Cat List</button>
+        <div class="sidebar-foot">Made for curious paws.<br><span style="color:var(--green)">Claws & Paws</span> · Coming soon</div>
+      </aside>
+      <section class="world">
+        <div class="world-top"><div><div class="eyebrow" id="section-label">Your adventure begins here</div><div class="world-title" id="section-title">A world of your own</div></div><span class="day-pill">✦ Coming soon</span></div>
+        <div class="world-stage"><div class="stage-glow"></div><div class="coming"><span class="coming-badge"><span>✦</span> Something lovely is growing</span><h1>Coming soon.</h1><p>Our little world is still being built. Get your paws ready — adventures are on the way.</p><div class="paws" aria-label="Cat paw print and dog paw print">
+          <div class="paw cat" title="Cat paw"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><ellipse cx="50" cy="68" rx="24" ry="19"/><ellipse cx="23" cy="43" rx="10" ry="14" transform="rotate(-25 23 43)"/><ellipse cx="43" cy="27" rx="10" ry="14" transform="rotate(-8 43 27)"/><ellipse cx="65" cy="28" rx="10" ry="14" transform="rotate(12 65 28)"/><ellipse cx="82" cy="47" rx="9" ry="13" transform="rotate(28 82 47)"/></svg></div>
+          <div class="paw dog" title="Dog paw"><svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><ellipse cx="50" cy="68" rx="27" ry="20"/><ellipse cx="18" cy="47" rx="12" ry="15" transform="rotate(-28 18 47)"/><ellipse cx="39" cy="23" rx="12" ry="16" transform="rotate(-9 39 23)"/><ellipse cx="66" cy="23" rx="12" ry="16" transform="rotate(9 66 23)"/><ellipse cx="86" cy="47" rx="12" ry="15" transform="rotate(28 86 47)"/></svg></div>
+        </div></div></div>
+        <div class="world-bottom"><span>✧ Your next adventure is just around the corner</span><span>CLaws & Paws · 0.1</span></div>
+      </section>
+      <aside class="chat-panel"><div class="chat-title">Chat <small>Say hello to the community</small></div><div class="messages" id="messages"><div class="empty-chat" id="empty-chat">No messages just yet.<br>Be the first to say hello when the world opens!</div></div><form class="chat-compose" id="chat-form"><input id="chat-input" maxlength="240" placeholder="Write a message…" aria-label="Write a message"><button class="send" type="submit" aria-label="Send message">➤</button></form></aside>
+    </div>
+  </main>
+  <div class="orientation" role="status" aria-live="polite"><div class="orientation-inner"><span class="rotate-icon">📱</span><h2>Give us a little tilt!</h2><p>Claws & Paws is best experienced in landscape. Please rotate your device sideways to enter the game.</p></div></div>
+  <script>
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const sectionTitle = document.getElementById('section-title');
+    const sectionLabel = document.getElementById('section-label');
+    navButtons.forEach(button => button.addEventListener('click', () => {
+      navButtons.forEach(item => item.classList.remove('active'));
+      button.classList.add('active');
+      const view = button.dataset.view;
+      sectionTitle.textContent = view === 'My Cat' ? 'A world of your own' : view;
+      sectionLabel.textContent = view === 'My Cat' ? 'Your adventure begins here' : 'Your ' + view.toLowerCase();
+    }));
+    const form = document.getElementById('chat-form');
+    const input = document.getElementById('chat-input');
+    const messages = document.getElementById('messages');
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const value = input.value.trim();
+      if (!value) return;
+      document.getElementById('empty-chat')?.remove();
+      const message = document.createElement('div');
+      message.className = 'message mine';
+      const body = document.createElement('span');
+      body.textContent = value;
+      const time = document.createElement('time');
+      time.textContent = 'Just now · Local preview';
+      message.append(body, time);
+      messages.append(message);
+      messages.scrollTop = messages.scrollHeight;
+      input.value = '';
+    });
+  </script>
+</body>
+</html>
